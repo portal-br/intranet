@@ -76,7 +76,7 @@ def current_versions() -> CurrentVersions:
     from portalbrasil.intranet import __version__
 
     return CurrentVersions(
-        base="20261111001",
+        base="20261202001",
         default="1000",
         package=__version__,
     )

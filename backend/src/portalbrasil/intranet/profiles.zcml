@@ -27,6 +27,7 @@
       description="Instalação da solução de Intranet utilizando Plone"
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/default"
+      post_handler=".setuphandlers.post_install"
       />
 
   <genericsetup:registerProfile

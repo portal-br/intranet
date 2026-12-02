@@ -31,15 +31,16 @@ class TestUpgrade:
         setup_tool.setLastVersionForProfile("Products.CMFPlone:plone", "6205")
 
     def _steps(self) -> list[dict]:
-        """Return the upgrade steps available from the source version.
+        """Return the upgrade steps from the source version to this version.
 
         ``listUpgrades`` gives the steps of an ``upgradeSteps`` group as one
-        list, and a lone ``upgradeStep`` as a bare info.
+        list, and a lone ``upgradeStep`` as a bare info. It also offers the steps
+        of the later versions, which are kept out here.
         """
         steps: list[dict] = []
         for entry in self.setup_tool.listUpgrades(PROFILE):
             steps.extend(entry if isinstance(entry, list) else [entry])
-        return steps
+        return [step for step in steps if step["sdest"] == DESTINATION]
 
     def _run(self, title: str | None = None) -> None:
         """Run the steps offered from the source version, optionally one by title."""
