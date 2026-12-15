@@ -1,0 +1,17 @@
+# The images are built from the repository root, with both apps and the
+# packages in the context. Keep local state and dependencies out of it.
+**/.venv
+**/.git
+**/.coverage
+**/.pytest_cache
+**/.ruff_cache
+**/__pycache__
+**/node_modules
+**/build
+**/cache
+**/*.log
+backend/instance/var
+backend/instance/etc
+frontend/acceptance/results
+frontend/playwright-report
+frontend/test-results

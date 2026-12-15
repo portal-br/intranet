@@ -1,32 +1,39 @@
 # syntax=docker/dockerfile:1
-ARG PYTHON_VERSION=undefined
-ARG PLONE_VERSION=6.2.3
+# Built from the repository root: `docker build . -f backend/Dockerfile.acceptance`.
+ARG PYTHON_VERSION=3.14
+ARG PLONE_VERSION=6.2.4
 FROM plone/server-builder:uv-${PYTHON_VERSION} AS builder
 
-# Install project dependencies based on uv.lock and pyproject.toml
-# We expect pyproject.toml to have an entry cointainer inside [dependency-groups]
+# The backend project goes to /src/backend and the add-on to
+# /src/packages/portalbrasil.intranet (see backend/Dockerfile)
+WORKDIR /src/backend
+
+# Install project dependencies based on the lock file, without the local packages
 RUN --mount=type=cache,target=/root/.cache \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    --mount=type=bind,source=backend/uv.lock,target=uv.lock \
+    --mount=type=bind,source=backend/pyproject.toml,target=pyproject.toml \
+    uv sync \
+        --frozen \
+        --no-default-groups \
+        --group container \
+        --no-install-project \
+        --no-install-local
+
+COPY packages/portalbrasil.intranet /src/packages/portalbrasil.intranet
+COPY backend /src/backend
+
+# Install the add-on. `--no-install-project` leaves the backend project out.
+RUN --mount=type=cache,target=/root/.cache \
     uv sync \
         --locked \
-        --no-dev \
+        --no-default-groups \
         --group container \
-        --no-install-project
-
-COPY . /src
-WORKDIR /src
-
-# Install package
-RUN --mount=type=cache,target=/root/.cache \
-    uv sync \
-        --locked \
-        --no-dev \
-        --group container \
+        --no-install-project \
         --no-editable
 
 # Move skeleton files to /app
 RUN <<EOT
+    set -e
     mv /app_skeleton/* /app
     rm -Rf /app_skeleton
     mv scripts/create_site.py /app/scripts/create_site.py

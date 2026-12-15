@@ -21,13 +21,16 @@ on:
       storybook-deploy:
         required: false
         type: boolean
-        default: true
+        default: false
       working-directory:
         required: false
         type: string
         default: frontend
 
 jobs:
+  # The app in `frontend` and the add-on in `packages/volto-intranet`. The
+  # reusable workflows of plone/meta run in `frontend`, which reaches the add-on
+  # through the pnpm workspace.
   code-analysis:
     name: "Frontend: Codeanalysis"
     uses: plone/meta/.github/workflows/frontend-code.yml@2.x
@@ -60,12 +63,10 @@ jobs:
       node-version: ${{ inputs.node-version }}
       working-directory: ${{ inputs.working-directory }}
       deploy: ${{ inputs.storybook-deploy }}
-    permissions:
-      contents: write
 
   release:
     name: "Frontend: Build and publish container image"
-    uses: plone/meta/.github/workflows/container-image-build-push.yml@2.x
+    uses: ./.github/workflows/container-image-build-push.yml
     needs:
       - code-analysis
       - i18n
@@ -78,7 +79,10 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: ${{ inputs.image-name-suffix }}
-      working-directory: ${{ inputs.working-directory }}
+      # The image builds from the repository root, to copy the add-on in
+      # packages/ next to the app.
+      working-directory: "."
+      dockerfile: ${{ inputs.working-directory }}/Dockerfile
       build-args: |
         VOLTO_VERSION=${{ inputs.volto-version }}
       push: ${{ github.event_name != 'pull_request' }}

@@ -6,9 +6,11 @@ on:
       - "backend/**"
       - "devops/**"
       - "frontend/**"
+      - "packages/**"
       - ".github/workflows/*.yml"
       - "*.md"
       - "*.toml"
+      - "repoplone.mk"
       - "docker-compose*"
       - "docs/**"
 
@@ -56,6 +58,15 @@ jobs:
       contents: write
       packages: write
 
+  acceptance:
+    uses: ./.github/workflows/acceptance.yml
+    needs:
+        - config
+    with:
+        node-version: ${{ needs.config.outputs.node-version }}
+        python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.acceptance == 'true' }}
+
   report:
     name: "Final report"
     if: ${{ always() }}
@@ -65,6 +76,7 @@ jobs:
       - backend
       - frontend
       - docs
+      - acceptance
     steps:
       - name: Write report
         run: |
@@ -75,3 +87,4 @@ jobs:
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| frontend | ${{ needs.frontend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| acceptance | ${{ needs.acceptance.result }} |' >> $GITHUB_STEP_SUMMARY

@@ -30,7 +30,7 @@ module.exports = {
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
             '@portalbrasil/intranet',
-            './packages/intranet/src',
+            '../packages/volto-intranet/src',
           ],
           ...addonAliases,
         ],
