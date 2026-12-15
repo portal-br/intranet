@@ -107,16 +107,13 @@ jobs:
         id: vars
         shell: bash
         run: |
-          REPOSITORY_SETTINGS="$(uvx repoplone settings dump)"
-          # O repoplone reporta caminhos absolutos da máquina onde rodou; os jobs
-          # que consomem esses outputs são outros runners, então normalizamos
-          # para caminhos relativos à raiz do repositório.
-          ROOT="$(jq -r '.root_path' <<< "$REPOSITORY_SETTINGS")"
+          REPOSITORY_SETTINGS="$(uvx --prerelease=allow --from "repoplone>=2.0.0a4" repoplone settings dump)"
           echo "image-name-prefix=$(jq -r '.container_images_prefix' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
-          echo "plone-version=$(jq -r '.backend.base_package_version' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
-          echo "volto-version=$(jq -r '.frontend.volto_version' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
-          echo "path-backend=$(jq -r '.backend.path' <<< "$REPOSITORY_SETTINGS" | sed "s|^${ROOT}/||")" >> "$GITHUB_OUTPUT"
-          echo "path-frontend=$(jq -r '.frontend.path' <<< "$REPOSITORY_SETTINGS" | sed "s|^${ROOT}/||")" >> "$GITHUB_OUTPUT"
+          echo "plone-version=$(jq -r '.apps[] | select(.name == "backend") | .base_package_version' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
+          echo "volto-version=$(jq -r '.apps[] | select(.name == "frontend") | .volto_version' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
+          # The paths of the apps are relative to the root of the repository
+          echo "path-backend=$(jq -r '.apps[] | select(.name == "backend") | .path' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
+          echo "path-frontend=$(jq -r '.apps[] | select(.name == "frontend") | .path' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
           echo "path-root=." >> "$GITHUB_OUTPUT"
           echo "base-tag=sha-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
           echo "storybook-deploy=${{ github.event.repository.private == false }}" >> "$GITHUB_OUTPUT"
@@ -129,8 +126,12 @@ jobs:
               - '.github/workflows/*'
               - 'backend/**'
               - 'frontend/**'
+              - 'packages/**'
+              - 'repoplone.mk'
+              - 'repository.toml'
             backend:
               - 'backend/**'
+              - 'packages/portalbrasil.intranet/**'
               - '.github/workflows/backend*'
             cache:
               - 'devops/varnish/**'
@@ -143,11 +144,14 @@ jobs:
               - '.github/workflows/docs.yaml'
             frontend:
               - 'frontend/**'
+              - 'packages/volto-intranet/**'
               - '.github/workflows/frontend*'
             changelog-backend:
               - 'backend/**'
+              - 'packages/portalbrasil.intranet/**'
             changelog-frontend:
               - 'frontend/**'
+              - 'packages/volto-intranet/**'
             changelog-repository:
               - '.github/**'
               - '.vscode/**'
@@ -155,6 +159,8 @@ jobs:
               - 'docs/**'
               - 'docker-compose.yml'
               - 'README.md'
+              - 'repository.toml'
+              - 'repoplone.mk'
 
       - name: Test vars
         run: |

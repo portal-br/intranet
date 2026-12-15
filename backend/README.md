@@ -1,87 +1,20 @@
-# portalbrasil.intranet
+# Backend: Intranet PortalBrasil
 
-Solução de Intranet construída com PortalBrasil & Plone
+Projeto backend do site de desenvolvimento da Intranet PortalBrasil. Ele
+instala o pacote `portalbrasil.intranet`, que fica em
+`packages/portalbrasil.intranet`, e fixa a versão do Plone e as constraints
+do lado Python.
 
-## Features
-
-TODO: List our awesome features
-
-## Installation
-
-Install portalbrasil.intranet with uv.
+Os comandos são executados a partir da raiz do repositório, pelo `Makefile`
+de `backend/`:
 
 ```shell
-uv add portalbrasil.intranet
+make -C backend install       # cria o ambiente virtual (.venv, na raiz) e a instância
+make -C backend create-site   # cria o site de desenvolvimento
+make -C backend start         # inicia o Plone em http://localhost:8080
+make -C backend test          # testa o pacote e o projeto
 ```
 
-Create the Plone site.
-
-```shell
-make create-site
-```
-
-## Contribute
-
-- [Issue tracker](https://github.com/portal-br/intranet/issues)
-- [Source code](https://github.com/portal-br/intranet/)
-
-### Prerequisites ✅
-
--   An [operating system](https://6.docs.plone.org/install/create-project-cookieplone.html#prerequisites-for-installation) that runs all the requirements mentioned.
--   [uv](https://6.docs.plone.org/install/create-project-cookieplone.html#uv)
--   [Make](https://6.docs.plone.org/install/create-project-cookieplone.html#make)
--   [Git](https://6.docs.plone.org/install/create-project-cookieplone.html#git)
--   [Docker](https://docs.docker.com/get-started/get-docker/) (optional)
-
-### Installation 🔧
-
-1.  Clone this repository.
-
-    ```shell
-    git clone git@github.com:portal-br/intranet.git
-    cd intranet/backend
-    ```
-
-2.  Install this code base.
-
-    ```shell
-    make install
-    ```
-
-
-### Add features using `plonecli` or `bobtemplates.plone`
-
-This package provides markers as strings (`<!-- extra stuff goes here -->`) that are compatible with [`plonecli`](https://github.com/plone/plonecli) and [`bobtemplates.plone`](https://github.com/plone/bobtemplates.plone).
-These markers act as hooks to add all kinds of features through subtemplates, including behaviors, control panels, upgrade steps, or other subtemplates from `bobtemplates.plone`.
-`plonecli` is a command line client for `bobtemplates.plone`, adding autocompletion and other features.
-
-To add a feature as a subtemplate to your package, use the following command pattern.
-
-```shell
-make add <template_name>
-```
-
-For example, you can add a content type to your package with the following command.
-
-```shell
-make add content_type
-```
-
-You can add a behavior with the following command.
-
-```shell
-make add behavior
-```
-
-```{seealso}
-You can check the list of available subtemplates in the [`bobtemplates.plone` `README.md` file](https://github.com/plone/bobtemplates.plone/?tab=readme-ov-file#provided-subtemplates).
-See also the documentation of [Mockup and Patternslib](https://6.docs.plone.org/classic-ui/mockup.html) for how to build the UI toolkit for Classic UI.
-```
-
-## License
-
-The project is licensed under GPLv2.
-
-## Credits and acknowledgements 🙏
-
-Generated using [Cookieplone (2.0.0b3)](https://github.com/plone/cookieplone) and [cookieplone-templates (a11bbba)](https://github.com/plone/cookieplone-templates/commit/a11bbba152592619ba72bfab9ccc3515425c7484) on 2026-07-23 09:49:43.987533. A special thanks to all contributors and supporters!
+As imagens de contêiner são construídas a partir da raiz do repositório, que
+contém os dois: `backend/Dockerfile` (a imagem da aplicação) e
+`backend/Dockerfile.acceptance` (a imagem dos testes de aceitação).

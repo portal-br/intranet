@@ -56,7 +56,7 @@ For these reasons, it only works with pnpm and Volto 18.
 
     ```shell
     git clone git@github.com:portal-br/intranet.git
-    cd intranet/frontend
+    cd intranet
     ```
 
 2.  Install this code base.
@@ -125,7 +125,7 @@ Run unit tests.
 make test
 ```
 
-### Run Cypress tests
+### Run the acceptance tests
 
 Run each of these steps in separate terminal sessions.
 
@@ -141,7 +141,7 @@ In the second session, start the backend acceptance server.
 make acceptance-backend-start
 ```
 
-In the third session, start the Cypress interactive test runner.
+In the third session, start the Playwright interactive test runner. The first run needs the browsers: `make install-acceptance`.
 
 ```shell
 make acceptance-test

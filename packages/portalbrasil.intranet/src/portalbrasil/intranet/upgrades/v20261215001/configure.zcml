@@ -1,0 +1,18 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+
+  <genericsetup:upgradeSteps
+      profile="portalbrasil.intranet:base"
+      source="20261202001"
+      destination="20261215001"
+      >
+    <genericsetup:upgradeStep
+        title="Apply the Plone 6.2.4 upgrade steps"
+        description="Runs the pending upgrade steps of the Plone core profiles that changed in 6.2.4. The add-on profiles run after this step, through the add-on list."
+        handler=".upgrade_core"
+        />
+  </genericsetup:upgradeSteps>
+
+</configure>

@@ -3,3 +3,6 @@ node_modules
 /core
 /public
 *.mo
+
+# Python virtualenv of the backend (UV_PROJECT_ENVIRONMENT)
+.venv/

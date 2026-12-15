@@ -1,0 +1,130 @@
+name: Release
+
+# Publishes the packages of this repository when a GitHub release is published:
+# the Python package to PyPI and the Node package to npm. Both registries use
+# trusted publishing (OIDC), so no token is stored here. Each package needs a
+# trusted publisher for this repository, this workflow file (release.yml) and
+# the "release" environment.
+#
+# To retry a release whose publishing failed, run this workflow by hand, from
+# main, with the release's tag. Versions already on PyPI are skipped.
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example 2.0.0a6)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # The tag being released, whichever event started the run.
+  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  build-python:
+    name: "Build portalbrasil.intranet"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/portalbrasil.intranet
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Build
+        run: uv build --out-dir dist
+
+      - name: Check metadata
+        run: uvx twine check --strict dist/*
+
+      - name: Upload distribution
+        uses: actions/upload-artifact@v7
+        with:
+          name: pypi-portalbrasil-intranet
+          path: packages/portalbrasil.intranet/dist/
+          if-no-files-found: error
+
+  publish-pypi:
+    name: "Publish to PyPI"
+    needs:
+      - build-python
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - name: Download the distributions
+        uses: actions/download-artifact@v8
+        with:
+          name: pypi-portalbrasil-intranet
+          path: dist/
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Lets a manual retry pass over files already on PyPI.
+          skip-existing: true
+
+  npm:
+    name: "Publish @portalbrasil/intranet to npm"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+
+      # The package is packed from the app's workspace, where the catalog and
+      # workspace versions resolve. The pnpm version comes from packageManager.
+      - name: Install the workspace
+        run: |
+          corepack enable pnpm
+          make -C frontend install
+
+      - name: Pack the package
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm-dist"
+          cd frontend
+          pnpm --filter @portalbrasil/intranet pack --pack-destination "$RUNNER_TEMP/npm-dist"
+
+      # Trusted publishing needs npm 11.5.1 or later, on Node 22.14 or later.
+      - name: Install npm for trusted publishing
+        run: npm install -g npm@11.5.1
+
+      - name: Publish
+        working-directory: ${{ runner.temp }}/npm-dist
+        run: |
+          TARBALL="$(ls ./*.tgz | head -n 1)"
+          # A pre-release gets its own dist-tag, or it would become latest
+          case "$RELEASE_TAG" in
+            *-alpha*) TAG=alpha ;;
+            *-beta*) TAG=beta ;;
+            *-rc*) TAG=rc ;;
+            *) TAG=latest ;;
+          esac
+          npm publish "$TARBALL" --access public --tag "$TAG"

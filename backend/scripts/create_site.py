@@ -1,9 +1,8 @@
+import os
 from pathlib import Path
+
 from portalbrasil.intranet.interfaces import IBrowserLayer
 from portalbrasil.intranet.utils import scripts
-
-import os
-
 
 SCRIPT_DIR = Path().cwd() / "scripts"
 
