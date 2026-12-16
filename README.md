@@ -77,12 +77,11 @@ E... pronto! A intranet está no ar e funcionando! 🎉
 
 ## Estrutura do Projeto 🏗️
 
-Este monorepo reúne as aplicações, os pacotes e a implantação do projeto. As aplicações são `backend` e `frontend`; os pacotes ficam em `packages/`, e `devops` guarda a configuração de implantação.
+Este monorepo reúne as aplicações e os pacotes do projeto. As aplicações são `backend` e `frontend`; os pacotes ficam em `packages/`.
 
 - **backend**: O projeto uv que instala o Plone e o pacote `packages/portalbrasil.intranet` (políticas, conteúdos e integrações), e fixa as constraints do lado Python.
 - **frontend**: O app Volto, que instala o add-on `@portalbrasil/intranet` de `packages/volto-intranet` pelo workspace do pnpm.
 - **packages**: Os dois pacotes do repositório, publicados por trusted publishing: `portalbrasil.intranet` (PyPI) e `@portalbrasil/intranet` (npm).
-- **devops**: Abrange a Stack Docker, playbooks Ansible e configurações de Cache.
 
 ### Por que essa Estrutura? 🤔
 

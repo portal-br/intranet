@@ -18,12 +18,6 @@ on:
       backend:
         description: "Flag reporting if we should run the backend jobs"
         value: ${{ jobs.config.outputs.backend }}
-      cache:
-        description: "Flag reporting if we should run the cache jobs"
-        value: ${{ jobs.config.outputs.cache }}
-      devops:
-        description: "Flag reporting if we should run the devops jobs"
-        value: ${{ jobs.config.outputs.devops }}
       docs:
         description: "Flag reporting if we should run the docs jobs"
         value: ${{ jobs.config.outputs.docs }}
@@ -76,8 +70,6 @@ jobs:
     outputs:
       acceptance: ${{ steps.filter.outputs.acceptance }}
       backend: ${{ steps.filter.outputs.backend }}
-      cache: ${{ steps.filter.outputs.cache }}
-      devops: ${{ steps.filter.outputs.devops }}
       docs: ${{ steps.filter.outputs.docs }}
       frontend: ${{ steps.filter.outputs.frontend }}
       path-backend: ${{ steps.vars.outputs.path-backend }}
@@ -133,11 +125,6 @@ jobs:
               - 'backend/**'
               - 'packages/portalbrasil.intranet/**'
               - '.github/workflows/backend*'
-            cache:
-              - 'devops/varnish/**'
-              - '.github/workflows/varnish*'
-            devops:
-              - 'devops/**'
             docs:
               - '.readthedocs.yaml'
               - 'docs/**'
@@ -155,7 +142,6 @@ jobs:
             changelog-repository:
               - '.github/**'
               - '.vscode/**'
-              - 'devops/**'
               - 'docs/**'
               - 'docker-compose.yml'
               - 'README.md'
@@ -174,8 +160,6 @@ jobs:
           echo 'event-name: ${{ github.event_name }}'
           echo 'Paths - acceptance: ${{ steps.filter.outputs.acceptance }}'
           echo 'Paths - backend: ${{ steps.filter.outputs.backend }}'
-          echo 'Paths - cache: ${{ steps.filter.outputs.cache }}'
-          echo 'Paths - devops: ${{ steps.filter.outputs.devops }}'
           echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'
           echo 'Paths - frontend: ${{ steps.filter.outputs.frontend }}'
           echo 'Paths - changelog-backend: ${{ steps.filter.outputs.changelog-backend }}'
