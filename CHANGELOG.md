@@ -1,6 +1,54 @@
 # Alterações
 
 <!-- towncrier release notes start -->
+## 2.0.0a6 (2026-12-16)
+
+### portalbrasil.intranet
+
+
+#### Funcionalidade
+
+- Atualiza `sc-voltolighttheme` para 1.0.0a16. Esta versão só muda o frontend, então o backend não ganha código novo: o perfil do tema continua na versão 1001 e nenhum passo de upgrade é necessário. @ericof [#29](https://github.com/portal-br/intranet/issues/29)
+- Atualiza o Plone para 6.2.4, uma versão de segurança da série 6.2, e adiciona o passo de atualização `20261215001`. Nos sites existentes, o passo executa os passos pendentes do `Products.CMFPlone:plone` (que no 6.2.4 é um passo nulo) e depois os perfis da lista de atualização dos add-ons. @ericof [#34](https://github.com/portal-br/intranet/issues/34)
+
+
+#### Correção de Bug
+
+- Desabilita a validação de `FileTooLargeToVersionError`, que impedia editar Files e Images com mais de 25 MiB, inclusive só renomeá-los, quando o versionamento está ativo. Sites novos recebem a mudança na instalação, e os sites existentes, no passo de atualização `20261202001`. @ericof [#31](https://github.com/portal-br/intranet/issues/31)
+
+
+#### Interno
+
+- Move o pacote `portalbrasil.intranet` para `packages/portalbrasil.intranet`, com `pyproject.toml`, testes, changelog e `news/` próprios. O projeto `backend` passa a instalá-lo pelo caminho do repositório, com as constraints do Plone no `pyproject.toml` do projeto. @ericof [#33](https://github.com/portal-br/intranet/issues/33)
+
+### @portalbrasil/intranet
+
+#### Funcionalidade
+
+- Documenta os blocos Áreas, Equipe e Gestor para o endpoint `@blocks-schema` do Volto, com os dados que cada bloco guarda e um exemplo completo em JSON, e move a configuração de cada bloco para o seu próprio `index.ts`. @ericof [#27](https://github.com/portal-br/intranet/issues/27)
+- Atualiza `@simplesconsultoria/volto-light-theme` para 1.0.0-alpha.16, que aplica as cores dos ícones de redes sociais só no cabeçalho, no menu de ferramentas do celular e no rodapé, corrige a navegação por teclado nos carrosséis de listagem e os nomes acessíveis dos links de login, cadastro e saída, e eleva as dependências `@kitconcept/volto-button-block` e `@kitconcept/volto-heading-block`. @ericof [#29](https://github.com/portal-br/intranet/issues/29)
+- Atualiza o Volto para 19.8.3. A configuração de testes do add-on passa a reutilizar as definições do projeto de testes do Volto, e o `vitest.config.mjs` resolve o Volto tanto no repositório quanto na imagem. @ericof [#35](https://github.com/portal-br/intranet/issues/35)
+
+#### Correção de Bug
+
+- Os blocos Equipe e Gestor passam a mostrar no cabeçalho o título gravado no bloco, em vez de um nome fixo. @ericof [#27](https://github.com/portal-br/intranet/issues/27)
+
+#### Interno
+
+- Move o add-on `@portalbrasil/intranet` para `packages/volto-intranet`, com `towncrier.toml`, changelog e `news/` próprios. O app `frontend` passa a instalá-lo pelo workspace do pnpm, e o lint e os testes do add-on passam a rodar a partir do app. @ericof [#33](https://github.com/portal-br/intranet/issues/33)
+
+### Project
+
+
+#### Correção de Bug
+
+- Remove o `corepack use` do `Dockerfile` do frontend: ele rodava `pnpm install` de novo na imagem final e quase dobrava o tamanho da imagem. @ericof [#37](https://github.com/portal-br/intranet/issues/37)
+
+
+#### Interno
+
+- Alinha o repositório ao layout do repoplone 2.x: os pacotes `portalbrasil.intranet` e `@portalbrasil/intranet` passam a viver em `packages/`, e `backend` e `frontend` viram as aplicações que os instalam e constroem as imagens, com `repository.toml` na especificação 2. Os testes de aceitação passam de Cypress para Playwright, e a publicação dos pacotes passa a ser feita por trusted publishing. @ericof [#33](https://github.com/portal-br/intranet/issues/33)
+- A documentação passa a usar o ambiente virtual na raiz do repositório: suas dependências viram o grupo `docs` do `backend/pyproject.toml`, instalado por padrão, e `docs/pyproject.toml` e `docs/uv.lock` são removidos. @ericof
 ## 2.0.0a5 (2026-11-11)
 
 ### portalbrasil.intranet

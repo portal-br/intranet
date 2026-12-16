@@ -2,6 +2,24 @@
 
 <!-- towncrier release notes start -->
 
+## 2.0.0a6 (2026-12-16)
+
+
+### Funcionalidade
+
+- Atualiza `sc-voltolighttheme` para 1.0.0a16. Esta versão só muda o frontend, então o backend não ganha código novo: o perfil do tema continua na versão 1001 e nenhum passo de upgrade é necessário. @ericof [#29](https://github.com/portal-br/intranet/issues/29)
+- Atualiza o Plone para 6.2.4, uma versão de segurança da série 6.2, e adiciona o passo de atualização `20261215001`. Nos sites existentes, o passo executa os passos pendentes do `Products.CMFPlone:plone` (que no 6.2.4 é um passo nulo) e depois os perfis da lista de atualização dos add-ons. @ericof [#34](https://github.com/portal-br/intranet/issues/34)
+
+
+### Correção de Bug
+
+- Desabilita a validação de `FileTooLargeToVersionError`, que impedia editar Files e Images com mais de 25 MiB, inclusive só renomeá-los, quando o versionamento está ativo. Sites novos recebem a mudança na instalação, e os sites existentes, no passo de atualização `20261202001`. @ericof [#31](https://github.com/portal-br/intranet/issues/31)
+
+
+### Interno
+
+- Move o pacote `portalbrasil.intranet` para `packages/portalbrasil.intranet`, com `pyproject.toml`, testes, changelog e `news/` próprios. O projeto `backend` passa a instalá-lo pelo caminho do repositório, com as constraints do Plone no `pyproject.toml` do projeto. @ericof [#33](https://github.com/portal-br/intranet/issues/33)
+
 ## 2.0.0a5 (2026-11-11)
 
 

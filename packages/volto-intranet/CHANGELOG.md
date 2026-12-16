@@ -2,6 +2,22 @@
 
 <!-- towncrier release notes start -->
 
+## 2.0.0-alpha.6 (2026-12-16)
+
+### Funcionalidade
+
+- Documenta os blocos Áreas, Equipe e Gestor para o endpoint `@blocks-schema` do Volto, com os dados que cada bloco guarda e um exemplo completo em JSON, e move a configuração de cada bloco para o seu próprio `index.ts`. @ericof [#27](https://github.com/portal-br/intranet/issues/27)
+- Atualiza `@simplesconsultoria/volto-light-theme` para 1.0.0-alpha.16, que aplica as cores dos ícones de redes sociais só no cabeçalho, no menu de ferramentas do celular e no rodapé, corrige a navegação por teclado nos carrosséis de listagem e os nomes acessíveis dos links de login, cadastro e saída, e eleva as dependências `@kitconcept/volto-button-block` e `@kitconcept/volto-heading-block`. @ericof [#29](https://github.com/portal-br/intranet/issues/29)
+- Atualiza o Volto para 19.8.3. A configuração de testes do add-on passa a reutilizar as definições do projeto de testes do Volto, e o `vitest.config.mjs` resolve o Volto tanto no repositório quanto na imagem. @ericof [#35](https://github.com/portal-br/intranet/issues/35)
+
+### Correção de Bug
+
+- Os blocos Equipe e Gestor passam a mostrar no cabeçalho o título gravado no bloco, em vez de um nome fixo. @ericof [#27](https://github.com/portal-br/intranet/issues/27)
+
+### Interno
+
+- Move o add-on `@portalbrasil/intranet` para `packages/volto-intranet`, com `towncrier.toml`, changelog e `news/` próprios. O app `frontend` passa a instalá-lo pelo workspace do pnpm, e o lint e os testes do add-on passam a rodar a partir do app. @ericof [#33](https://github.com/portal-br/intranet/issues/33)
+
 ## 2.0.0-alpha.5 (2026-11-11)
 
 ### Funcionalidade
