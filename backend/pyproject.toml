@@ -42,6 +42,26 @@ container = [
     "zeo==6.3",
 ]
 
+# Documentação em docs/: usa o mesmo ambiente virtual, na raiz do repositório
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
+]
 
 [project.entry-points."plone.autoinclude.plugin"]
 target = "plone"
@@ -66,7 +86,7 @@ packages = ["src/project"]
 
 [tool.uv]
 managed = true
-default-groups = ["test"]
+default-groups = ["test", "docs"]
 constraint-dependencies = [
     "AccessControl==7.9",
     "accessible-pygments==0.0.5",
