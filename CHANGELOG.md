@@ -3,7 +3,7 @@
 <!-- towncrier release notes start -->
 ## 2.0.0a5 (2026-11-11)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Funcionalidade
@@ -14,7 +14,7 @@
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Funcionalidade
 
@@ -34,7 +34,7 @@
 
 ## 2.0.0a4 (2026-10-21)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Funcionalidade
@@ -50,11 +50,11 @@
 
 #### Teste
 
-- Corrige o teste de perfis instalados, que comparava com `None` e passava mesmo para perfis ausentes, e adiciona testes para os behaviors e os campos de rodapé do Plone Site. @ericof 
+- Corrige o teste de perfis instalados, que comparava com `None` e passava mesmo para perfis ausentes, e adiciona testes para os behaviors e os campos de rodapé do Plone Site. @ericof
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Funcionalidade
 
@@ -63,7 +63,7 @@
 
 #### Teste
 
-- Adiciona os primeiros testes unitários do pacote, para a configuração (settings, blocos e views), os schemas dos blocos e os componentes Tags e Avatar, e ajusta o Vitest para resolver os add-ons e as dependências do Volto como o webpack faz. @ericof 
+- Adiciona os primeiros testes unitários do pacote, para a configuração (settings, blocos e views), os schemas dos blocos e os componentes Tags e Avatar, e ajusta o Vitest para resolver os add-ons e as dependências do Volto como o webpack faz. @ericof
 
 
 
@@ -76,7 +76,7 @@ No significant changes.
 
 ## 2.0.0a3 (2026-08-26)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Funcionalidade
@@ -86,7 +86,7 @@ No significant changes.
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Funcionalidade
 
@@ -104,7 +104,7 @@ No significant changes.
 
 ## 2.0.0a2 (2026-08-05)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Funcionalidade
@@ -113,7 +113,7 @@ No significant changes.
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 No significant changes.
 
@@ -130,45 +130,45 @@ No significant changes.
 
 - Simplifica o workflow de verificação do changelog: reutiliza o `config.yml` para calcular os escopos afetados, reduz os quatro jobs a um, reporta todos os escopos pendentes numa única execução e normaliza os caminhos expostos pelo `repoplone` para relativos à raiz do repositório. @ericof [#6](https://github.com/portal-br/intranet/issue/6)
 - Corrige a versão do Node usada na geração do Storybook e habilita a publicação no GitHub Pages a partir da `main`, em repositórios públicos. @ericof [#7](https://github.com/portal-br/intranet/issue/7)
-- Recomendar o uso da extensão ms-python.vscode-python-envs. @ericof 
+- Recomendar o uso da extensão ms-python.vscode-python-envs. @ericof
 
 
 
 ## 2.0.0a1 (2026-07-27)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Breaking
 
-- Atualiza para Plone 6.2.1 e Python 3.14. @ericof 
-- Internaliza o `portalbrasil.core` no pacote: criação de site, distribuições, patches de schema, perfis base e utilitários passam a ser mantidos aqui. @ericof 
+- Atualiza para Plone 6.2.1 e Python 3.14. @ericof
+- Internaliza o `portalbrasil.core` no pacote: criação de site, distribuições, patches de schema, perfis base e utilitários passam a ser mantidos aqui. @ericof
 
 
 #### Interno
 
-- Corrige a criação de site e a instalação de dependências após a internalização do core: aponta a distribuição usada nos testes para `portalbrasil-intranet`, move `HiddenProfiles` para `factory.py`, coage `demo_content` via variável de ambiente e ajusta os behaviors dos tipos Person e News Item. @ericof 
-- Reorganiza os perfis GenericSetup e o conteúdo de exemplo da distribuição. @ericof 
+- Corrige a criação de site e a instalação de dependências após a internalização do core: aponta a distribuição usada nos testes para `portalbrasil-intranet`, move `HiddenProfiles` para `factory.py`, coage `demo_content` via variável de ambiente e ajusta os behaviors dos tipos Person e News Item. @ericof
+- Reorganiza os perfis GenericSetup e o conteúdo de exemplo da distribuição. @ericof
 
 
 #### Teste
 
-- Reescreve a suíte de testes do backend para a estrutura internalizada, cobrindo criação de site, autenticação (Authomatic, Keycloak, OIDC), tipos de conteúdo, serviços REST e utilitários, com fixtures anotadas e documentadas. @ericof 
+- Reescreve a suíte de testes do backend para a estrutura internalizada, cobrindo criação de site, autenticação (Authomatic, Keycloak, OIDC), tipos de conteúdo, serviços REST e utilitários, com fixtures anotadas e documentadas. @ericof
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Breaking
 
-- Atualiza para Volto 19.3.0 e pnpm 10. @ericof 
-- Remove a barra de acessibilidade e os estilos legados substituídos pelo Volto Light Theme. @ericof 
+- Atualiza para Volto 19.3.0 e pnpm 10. @ericof
+- Remove a barra de acessibilidade e os estilos legados substituídos pelo Volto Light Theme. @ericof
 
 #### Interno
 
-- Migra todo o pacote frontend para TypeScript, removendo `PropTypes`, e substitui o Jest pelo Vitest. @ericof 
-- Move as implementações dos componentes customizados (Avatar, Tags, Unauthorized) e da action de vocabulários para o add-on — deixando em `customizations/` apenas shims que reexportam via `@portalbrasil/intranet` — e registra o alias do add-on na configuração do Vitest. @ericof 
-- Renderiza os retratos de colaboradores e os avatares com o componente `Image` do Volto no lugar da tag `img` crua. @ericof 
+- Migra todo o pacote frontend para TypeScript, removendo `PropTypes`, e substitui o Jest pelo Vitest. @ericof
+- Move as implementações dos componentes customizados (Avatar, Tags, Unauthorized) e da action de vocabulários para o add-on — deixando em `customizations/` apenas shims que reexportam via `@portalbrasil/intranet` — e registra o alias do add-on na configuração do Vitest. @ericof
+- Renderiza os retratos de colaboradores e os avatares com o componente `Image` do Volto no lugar da tag `img` crua. @ericof
 
 
 
@@ -177,21 +177,21 @@ No significant changes.
 
 #### Interno
 
-- Moderniza os workflows de CI, delegando os jobs comuns para `plone/meta@2.x` e removendo a automação local de release. @ericof 
-- Regenera a estrutura do projeto a partir do template `project` do cookieplone. @ericof 
+- Moderniza os workflows de CI, delegando os jobs comuns para `plone/meta@2.x` e removendo a automação local de release. @ericof
+- Regenera a estrutura do projeto a partir do template `project` do cookieplone. @ericof
 
 
 #### Documentação
 
-- Ajusta a configuração da documentação: usa a versão de `portalbrasil.intranet`, declara o backend como dependência via `tool.uv.sources` e remove as extensões Sphinx do plone.restapi (httpdomain/httpexample). @ericof 
-- Migra a documentação para `docs/docs/` e adiciona verificação de estilo com Vale. @ericof 
+- Ajusta a configuração da documentação: usa a versão de `portalbrasil.intranet`, declara o backend como dependência via `tool.uv.sources` e remove as extensões Sphinx do plone.restapi (httpdomain/httpexample). @ericof
+- Migra a documentação para `docs/docs/` e adiciona verificação de estilo com Vale. @ericof
 
 
 
 
 ## 1.0.0 (2026-07-23)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Interno
@@ -200,7 +200,7 @@ No significant changes.
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Interno
 
@@ -219,7 +219,7 @@ No significant changes.
 
 ## 1.0.0b3 (2025-04-09)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Funcionalidade
@@ -228,7 +228,7 @@ No significant changes.
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Funcionalidade
 
@@ -245,7 +245,7 @@ No significant changes.
 
 ## 1.0.0b2 (2025-04-09)
 
-### Backend
+### portalbrasil.intranet
 
 
 #### Breaking
@@ -265,7 +265,7 @@ No significant changes.
 
 
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Breaking
 
@@ -298,7 +298,7 @@ No significant changes.
 
 ## 1.0.0a4 (2024-10-14)
 
-### Backend
+### portalbrasil.intranet
 
 #### Interno
 
@@ -309,37 +309,37 @@ No significant changes.
 
 - Altera a geração do label `org.label-schema.docker.cmd` para que ele utilize a tag gerada [@ericof] #9
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Documentação
 
 - Altera a geração do label `org.label-schema.docker.cmd` para que ele utilize a tag gerada [@ericof] [#9](https://github.com/portal-br/intranet/issue/9)
 
 
-### Frontend
+### @portalbrasil/intranet
 
 ## 1.0.0a3 (2024-09-27)
 
-### Backend
+### portalbrasil.intranet
 
 #### Funcionalidade
 
 - Atualizar Plone para versão 6.0.13 [@ericof] #5
 
-### Frontend
+### @portalbrasil/intranet
 #### Funcionalidade
 
 - Atualizar Volto para 18.0.0-alpha.43 [@ericof] [#6](https://github.com/portal-br/intranet/issue/6)
 
 ## 1.0.0a2 (2024-07-24)
 
-### Backend
+### portalbrasil.intranet
 
 #### Funcionalidade
 
 - Serializar data de aniversário completa apenas para quem pode editar o conteúdo [@ericof] [#3](https://github.com/portal-br/intranet/issues/3)
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Funcionalidade
 
@@ -349,13 +349,13 @@ No significant changes.
 
 ## 1.0.0a1 (2024-07-10)
 
-### Backend
+### portalbrasil.intranet
 
 #### Funcionalidade
 
 - Implementação inicial do PortalBrasil: Intranet [@ericof]
 
-### Frontend
+### @portalbrasil/intranet
 
 #### Funcionalidade
 

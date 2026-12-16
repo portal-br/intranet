@@ -37,8 +37,8 @@ name = "portalbrasil.intranet"
 path = "packages/portalbrasil.intranet"
 code_path = "src/portalbrasil/intranet"
 changelog = "packages/portalbrasil.intranet/CHANGELOG.md"
-# Keep the headings of the repository changelog
-towncrier.section = "Backend"
+# The heading of the package in the repository changelog
+towncrier.section = "portalbrasil.intranet"
 towncrier.settings = "packages/portalbrasil.intranet/pyproject.toml"
 apps = ["backend"]
 
@@ -52,7 +52,7 @@ name = "@portalbrasil/intranet"
 path = "packages/volto-intranet"
 code_path = "src"
 changelog = "packages/volto-intranet/CHANGELOG.md"
-towncrier.section = "Frontend"
+towncrier.section = "@portalbrasil/intranet"
 towncrier.settings = "packages/volto-intranet/towncrier.toml"
 apps = ["frontend"]
 
