@@ -1,1 +1,1 @@
-O workflow de release passa a ser o mesmo dos demais projetos: os pacotes vêm do `repository.toml`, por `repoplone packages`, o build Python fica em `release-build-python.yml` e a publicação no npm em `release-npm.yml`, com um relatório final da release. @ericof
+O workflow de release passa a ser o mesmo dos demais projetos: os pacotes vêm do `repository.toml`, por `repoplone packages`, o build Python fica em `release-build-python.yml`, o build npm em `release-build-node.yml` e a publicação em um único job de `release.yml`, com um relatório final da release. @ericof
