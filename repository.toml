@@ -21,14 +21,12 @@ name = "backend"
 type = "python-plone"
 path = "backend"
 base_package = "Products.CMFPlone"
-changelog_package = "portalbrasil.intranet"
 
 [[app]]
 name = "frontend"
 type = "node-volto"
 path = "frontend"
 base_package = "@plone/volto"
-changelog_package = "@portalbrasil/intranet"
 
 # The packages, each in packages/, and the apps that install them
 [[package]]
